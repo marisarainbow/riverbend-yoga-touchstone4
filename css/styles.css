@@ -1,0 +1,685 @@
+/* ==========================================================
+   Riverbend Yoga Studio - Main Stylesheet
+   Touchstone 3: Visual Design and Responsive Layout
+   Mobile-first: base styles are for phones, the media
+   query at the bottom adjusts the layout for larger screens.
+   ========================================================== */
+
+/* ---------- Fonts (stored in the fonts folder) ---------- */
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/nunito-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/nunito-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Design system: 4 colors, 2 fonts ---------- */
+:root {
+  --teal: #174F4F;   /* deep teal from the logo: text, headings, nav, buttons, footer */
+  --gold: #ECA342;   /* warm gold from the logo: accent borders and highlights only */
+  --cream: #FAF6EE;  /* soft cream: page background and inner cards */
+  --white: #FFFFFF;  /* white: header and main content cards */
+
+  --font-heading: "Nunito", "Trebuchet MS", sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --radius: 12px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--teal);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+audio {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-sm);
+}
+
+a {
+  color: var(--teal);
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: var(--gold);
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* ---------- Headings (visual hierarchy) ---------- */
+h1,
+h2,
+h3,
+legend {
+  font-family: var(--font-heading);
+  color: var(--teal);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0 0 var(--space-sm);
+}
+
+h2 {
+  display: inline-block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0 0 var(--space-sm);
+  padding-bottom: 0.3rem;
+  border-bottom: 4px solid var(--gold);
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 var(--space-xs);
+}
+
+p {
+  margin: 0 0 var(--space-sm);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: var(--space-xs);
+}
+
+li::marker {
+  color: var(--gold);
+}
+
+/* ---------- Skip link (keyboard users) ---------- */
+.skip-link {
+  position: absolute;
+  left: var(--space-sm);
+  top: -4rem;
+  z-index: 10;
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--teal);
+  color: var(--white);
+  border-radius: 6px;
+}
+
+.skip-link:focus {
+  top: var(--space-sm);
+}
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  background-color: var(--white);
+  border-bottom: 5px solid var(--gold);
+}
+
+.site-header img {
+  width: 150px;
+}
+
+.site-header nav {
+  width: 100%;
+}
+
+.site-header nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-header nav li {
+  margin: 0;
+}
+
+.site-header nav a {
+  display: block;
+  padding: 0.75rem var(--space-sm);
+  border: 2px solid var(--cream);
+  border-radius: 8px;
+  background-color: var(--cream);
+  color: var(--teal);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  border-color: var(--gold);
+}
+
+.site-header nav a[aria-current="page"] {
+  background-color: var(--teal);
+  border-color: var(--teal);
+  color: var(--white);
+}
+
+/* ---------- Main layout ---------- */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-sm) var(--space-lg);
+}
+
+/* Every content block sits on a white card */
+main section {
+  background-color: var(--white);
+  padding: var(--space-md);
+  border-radius: var(--radius);
+  border-top: 5px solid var(--gold);
+}
+
+.page-intro {
+  font-size: 1.2rem;
+}
+
+/* Hero on the home page */
+.hero picture img {
+  width: 100%;
+  max-height: 30rem;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-top: var(--space-sm);
+}
+
+.lead {
+  font-size: 1.25rem;
+}
+
+/* Flexbox groups: stacked on phones, side by side on larger screens */
+.two-col,
+.card-row,
+.media-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Instructor bios: one card per instructor, stacked */
+.bio-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.bio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  background-color: var(--cream);
+  padding: var(--space-sm);
+  border-radius: var(--radius);
+}
+
+.bio img {
+  border-radius: 8px;
+}
+
+/* Smaller cards inside a section (classes) */
+.card-row article {
+  background-color: var(--cream);
+  padding: var(--space-sm);
+  border-radius: var(--radius);
+}
+
+.card-row article img {
+  border-radius: 8px;
+  margin-bottom: var(--space-sm);
+}
+
+.media-row img,
+figure img {
+  border-radius: var(--radius);
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: var(--space-xs);
+  font-style: italic;
+  font-size: 1rem;
+}
+
+/* Schedule and pricing lists */
+.info-list {
+  list-style: none;
+  padding: 0;
+}
+
+.info-list li {
+  padding: 0.6rem 0;
+  margin: 0;
+  border-bottom: 1px solid var(--cream);
+}
+
+.info-list li:last-child {
+  border-bottom: none;
+}
+
+/* ---------- Form ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 44rem;
+}
+
+fieldset {
+  margin: 0;
+  padding: var(--space-sm);
+  border: none;
+  border-radius: var(--radius);
+  background-color: var(--cream);
+}
+
+legend {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--space-sm);
+  padding: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+/* Keep form rows below the legend */
+fieldset p {
+  clear: both;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 2px solid var(--teal);
+  border-radius: 8px;
+  background-color: var(--white);
+  color: var(--teal);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+}
+
+/* Radio buttons sit next to their labels */
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: var(--space-xs);
+}
+
+.radio-option label {
+  margin: 0;
+  font-weight: 400;
+}
+
+input[type="radio"] {
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0;
+  accent-color: var(--teal);
+}
+
+button {
+  width: 100%;
+  padding: 0.9rem 1.75rem;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--teal);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--gold);
+  color: var(--teal);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-sm);
+  background-color: var(--teal);
+  color: var(--white);
+  text-align: center;
+  border-top: 5px solid var(--gold);
+}
+
+footer p {
+  margin: 0;
+}
+
+footer a {
+  color: var(--white);
+}
+
+footer a:focus-visible {
+  outline-color: var(--white);
+}
+
+/* ==========================================================
+   Tablets (768px and up): content moves side by side
+   ========================================================== */
+@media (min-width: 768px) {
+  h1 {
+    font-size: 2.6rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  /* Nav links switch from a stacked list to one centered row */
+  .site-header nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .site-header nav a {
+    padding: 0.6rem 0.9rem;
+  }
+
+  main {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  main section {
+    padding: var(--space-lg);
+  }
+
+  /* Stacked groups move side by side */
+  .two-col,
+  .card-row,
+  .media-row,
+  .bio {
+    flex-direction: row;
+  }
+
+  .two-col > section,
+  .card-row > article,
+  .media-row > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .media-row,
+  .bio {
+    align-items: center;
+  }
+
+  .bio img {
+    flex: 0 0 220px;
+    width: 220px;
+  }
+
+  button {
+    width: auto;
+    align-self: flex-start;
+  }
+}
+
+/* ==========================================================
+   Desktops (1024px and up): header and footer go to one row
+   ========================================================== */
+@media (min-width: 1024px) {
+  .site-header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--space-sm) var(--space-lg);
+  }
+
+  .site-header nav {
+    width: auto;
+  }
+
+  .site-header nav ul {
+    justify-content: flex-end;
+  }
+
+  footer {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: var(--space-md) var(--space-lg);
+    text-align: left;
+  }
+}
+
+/* ==========================================================
+   Touchstone 4: Class Finder and form feedback
+   ========================================================== */
+
+/* Goal filter buttons */
+.goal-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.goal-button {
+  width: auto;
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--teal);
+  border-radius: 999px;
+  background-color: var(--white);
+  color: var(--teal);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.goal-button:hover {
+  background-color: var(--cream);
+  color: var(--teal);
+}
+
+.goal-button[aria-pressed="true"] {
+  background-color: var(--teal);
+  color: var(--white);
+}
+
+.finder-status {
+  font-weight: 600;
+}
+
+/* Saved class banner */
+.saved-class {
+  margin-bottom: var(--space-sm);
+  padding: var(--space-sm);
+  border-left: 6px solid var(--gold);
+  border-radius: 8px;
+  background-color: var(--cream);
+}
+
+.saved-class p {
+  margin: 0;
+}
+
+/* Class cards built by JavaScript: two per row on larger screens */
+.class-list {
+  flex-wrap: wrap;
+}
+
+.class-list article {
+  display: flex;
+  flex-direction: column;
+  border: 3px solid var(--cream);
+}
+
+.class-list article.is-saved {
+  border-color: var(--gold);
+}
+
+.class-schedule {
+  font-size: 1rem;
+}
+
+.save-button {
+  margin-top: auto;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+}
+
+.save-button[aria-pressed="true"] {
+  background-color: var(--gold);
+  color: var(--teal);
+}
+
+/* Form feedback */
+.error-message {
+  display: block;
+  margin-top: 0.35rem;
+  font-weight: 700;
+}
+
+.error-message:empty {
+  display: none;
+}
+
+.error-message::before {
+  content: "! ";
+  display: inline-block;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background-color: var(--gold);
+  color: var(--teal);
+  text-align: center;
+  line-height: 1.4rem;
+}
+
+[aria-invalid="true"] {
+  box-shadow: 0 0 0 3px var(--gold);
+}
+
+input[type="radio"][aria-invalid="true"] {
+  box-shadow: none;
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.prefill-note,
+.char-count {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 1rem;
+}
+
+.prefill-note[hidden] {
+  display: none;
+}
+
+.form-success {
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius);
+  background-color: var(--teal);
+  color: var(--white);
+}
+
+@media (min-width: 768px) {
+  .class-list > article {
+    flex: 1 1 calc(50% - var(--space-md));
+  }
+
+  .goal-button,
+  .save-button {
+    align-self: flex-start;
+  }
+}
